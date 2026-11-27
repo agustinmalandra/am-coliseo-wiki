@@ -16,7 +16,7 @@
       return '<a class="amc-face" href="'+(prefix?prefix+'index.html':'')+'#personaje/'+encodeURIComponent(id)+'">'+portrait+'<div class="amc-face-copy"><strong>'+esc(c.name)+'</strong><span>'+c.elements.map(esc).join(' · ')+'</span></div></a>';
     }).join('')+'</div>';
   }
-  function rootPage() {
+  function coliseoHighlights() {
     const section=(link,label,tag,title,copy)=>'<a class="amc-upgrade" href="'+link+'"><span class="amc-entry-kicker">'+tag+'</span><strong>'+title+'</strong><p>'+copy+'</p><span class="amc-link">'+label+' ↗</span></a>';
     const nav='coliseo/index.html';
     return '<div class="amc-front"><section class="amc-entry amc-front-hero" aria-labelledby="amc-entry-title"><div class="amc-entry-content"><div class="amc-entry-kicker">Juego independiente · Android · '+esc(d.version)+'</div><h1 id="amc-entry-title">AM: Coliseo</h1><p>Armá tu equipo para combatir por turnos. En 2v2, podés preparar un rescate desde la reserva o reunir a tu dupla para lanzar un Ataque de Vínculo.</p><div class="button-row"><a class="button amc-entry-primary" href="'+dl+'">Descargar para Android ↓</a><a class="button amc-entry-secondary" href="'+nav+'#personajes">Explorar personajes →</a></div></div></section>'
@@ -34,6 +34,17 @@
       +section(nav+'#objetos?category=Runa+personal','Explorar equipamiento','Runas','15 elementales y 13 personales','Potenciá una técnica compatible o habilitá un quinto movimiento exclusivo de un uso.')
       +section(nav+'#mecanicas/formatos','Ver los formatos','Beta contra CPU','Batalla Colosal 4v4','Ocho combatientes en campo y hasta tres órdenes por equipo por ronda.')
       +'</div></section><section class="amc-archive"><div><span class="amc-entry-kicker">Otro juego del mismo universo</span><h2>AM: Multiverso</h2><p>El Coliseo original, TCG, Arena 2.0 y sus guías siguen en el archivo de Multiverso.</p></div><a class="button amc-entry-secondary" href="#multiverso">Abrir archivo de Multiverso →</a></section></div>';
+  }
+  function rootPage() {
+    const games = [
+      ['#multiverso','assets/portada-am-multiverso.webp','AM: Multiverso','Explorá el Coliseo original, el TCG y la Arena 2.0.'],
+      ['coliseo/index.html#inicio','coliseo/media/portada.webp','AM: Coliseo','Armá tu equipo y descubrí movimientos, vínculos y runas.'],
+      ['oniria/index.html','oniria/portada.webp','AM: Oniria','Reuní ingredientes con tus viajeros y prepará tu próxima expedición de sueño.']
+    ];
+    const cards = games.map(([href,src,title,copy]) =>
+      `<a class="am-game" href="${href}"><img src="${src}" alt=""><span><strong>${title}</strong><small>${copy}</small></span></a>`
+    ).join('');
+    return `<section class="am-games"><h1>Wiki del universo AM</h1><div class="am-games-grid">${cards}</div></section><details><summary>Destacados de AM: Coliseo</summary>${coliseoHighlights().replace('<h1 ', '<h2 ').replace('</h1>', '</h2>')}</details>`;
   }
   window.AMColiseoFront={rootPage,recent,version:d.version,build:d.build,download:dl,newcomers:Object.freeze(newcomers)};
 })();
